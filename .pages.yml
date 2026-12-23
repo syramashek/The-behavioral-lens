@@ -1,113 +1,68 @@
 media:
-  input: assets/uploads
-  output: /assets/uploads
-
+  input: public/uploads
+  output: /uploads
 content:
-  - name: posts
-    label: Blog articles
+  - name: articles
+    label: Essays & articles
     type: collection
-    path: content/posts
+    path: content/articles
     format: json
-    filename: "{title}.json"
+    filename: '{primary}.json'
+    subfolders: false
     view:
-      fields: [title, category, date, published]
       primary: title
+      fields: [title, date, category, draft]
       sort: [date, title]
-      default:
-        sort: date
-        order: desc
+      search: [title, category, summary]
+      default: { sort: date, order: desc }
     fields:
-      - name: title
-        label: Headline
-        type: string
-        required: true
-      - name: kicker
-        label: Eyebrow above headline
-        type: string
-      - name: description
-        label: Summary for the website and search engines
-        type: text
-        required: true
-      - name: category
-        label: Category
-        type: select
-        required: true
-        options:
-          values: ["History & Gender", "Psychology", "Addiction & Recovery", "Mental Health", "Psychopharmacology", "Ethics & Society", "Research Notes"]
-      - name: date
-        label: Publication date
-        type: date
-        required: true
-      - name: published
-        label: Published (turn off to keep as draft)
-        type: boolean
-      - name: featured
-        label: Feature on homepage
-        type: boolean
-      - name: reading_minutes
-        label: Estimated read time in minutes
-        type: number
-      - name: cover_image
-        label: Optional cover image
+      - { name: title, label: Article title, type: string, required: true }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: author, type: string, default: Syra Mashek }
+      - { name: date, label: Publication date, type: date, required: true }
+      - { name: category, type: string, required: true }
+      - { name: summary, label: Library card description, type: text, required: true }
+      - name: cover
+        label: Cover illustration
         type: image
-      - name: pdf_url
-        label: Link to original academic paper (optional)
-        type: file
-        options:
-          extensions: [pdf]
+      - { name: cover_alt, label: Image accessibility description, type: string }
+      - { name: seo_title, label: Google search title (optional), type: string }
+      - { name: seo_description, label: Google search description (optional), type: text }
+      - { name: draft, label: Save as draft (do not publish), type: boolean, default: true }
       - name: body
-        label: Full article
+        label: Article text and references
         type: rich-text
         required: true
         options:
           format: html
-          switcher: true
-
   - name: site
-    label: Site, socials, and portfolio links
+    label: Blog settings, About & branding
     type: file
-    path: content/site.json
+    path: content/settings/site.json
     format: json
     fields:
-      - name: site_name
-        label: Publication name
-        type: string
-      - name: eyebrow
-        label: Small heading above hero
-        type: string
-      - name: tagline
-        label: Homepage headline
-        type: string
-      - name: description
-        label: Homepage intro
-        type: text
-      - name: about
-        label: About the author
-        type: text
-      - name: portfolio_url
-        label: Link to professional portfolio
-        type: string
-      - name: contact_url
-        label: Link to contact page
-        type: string
-      - name: email
-        label: Public contact email address
-        type: string
-      - name: instagram_url
-        label: Instagram profile URL
-        type: string
-      - name: linkedin_url
-        label: LinkedIn profile URL
-        type: string
-      - name: tiktok_url
-        label: TikTok profile URL
-        type: string
-      - name: youtube_url
-        label: YouTube channel URL
-        type: string
-      - name: threads_url
-        label: Threads profile URL
-        type: string
-      - name: site_url
-        label: New blog's live web address (optional; include https://)
-        type: string
+      - { name: site_title, type: string, required: true }
+      - { name: site_description, label: Homepage description, type: text }
+      - { name: site_url, label: Published site URL (optional; automatically supplied by Netlify), type: string }
+      - { name: author, type: string }
+      - { name: hero_line_one, label: Main headline, type: string }
+      - { name: hero_line_two, label: Main headline (italic line), type: string }
+      - { name: hero_art, label: Homepage artwork, type: image }
+      - { name: hero_alt, label: Homepage artwork accessibility description, type: string }
+      - { name: featured_slug, label: Featured article filename without .json, type: string }
+      - { name: about_title, type: string }
+      - name: about_body
+        label: About page
+        type: rich-text
+        options: { format: html }
+      - { name: portfolio_url, type: string }
+      - { name: instagram_url, type: string }
+      - { name: tiktok_url, type: string }
+      - { name: email, type: string }
+      - { name: footer_message, type: string }
+      - { name: color_ink, label: Main text color (hex), type: string }
+      - { name: color_background, label: Page background (hex), type: string }
+      - { name: color_blush, label: Hero background (hex), type: string }
+      - { name: color_accent, label: Accent color (hex), type: string }
+      - { name: color_button, label: Button color (hex), type: string }
+      - { name: color_footer, label: Footer color (hex), type: string }
