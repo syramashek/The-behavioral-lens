@@ -17,7 +17,7 @@ class Page(HTMLParser):
   if 'id' in a:
    if a['id'] in self.ids:self.dupes.append(a['id'])
    self.ids.add(a['id'])
-files=list(dist.rglob('*.html'))
+files=[f for f in dist.rglob('*.html') if not (f.parent==dist and re.fullmatch(r'google[a-zA-Z0-9]+\.html',f.name))]
 for f in files:
  p=Page();p.feed(f.read_text())
  assert p.h1==1 and p.title and p.meta,(f,p.h1,p.title,p.meta)
