@@ -1,0 +1,116 @@
+THE BEHAVIORAL LENS
+Independent website and editable publishing system
+=================================================
+
+Your eight existing essays, cover artwork, article library, About page,
+contact information, and Canva-inspired visual identity are included.
+The site is plain static HTML after building, so readers and search
+engines can read every article without needing JavaScript.
+
+RECOMMENDED: ONE-TIME SETUP FOR NO-CODE EDITING
+---------------------------------------------
+1. Extract this ZIP. Keep the behavioral-lens project folder.
+2. Create a new GitHub repository named behavioral-lens (a private
+   repository is fine). Upload the project files and folders INSIDE
+   behavioral-lens, including the hidden .pages.yml file. Do not upload
+   dist/ when using Git; it is the generated preview/output folder.
+   The repository root should contain build.py, netlify.toml, .pages.yml,
+   content/ and public/.
+3. Open https://app.netlify.com/ and choose to add a new project using
+   an existing Git repository. Connect this repository using Netlify's
+   GitHub integration. Build command: python3 build.py
+   Publish directory: dist
+   These are already configured in netlify.toml.
+4. Deploy. Choose a readable available site name if desired.
+   Netlify supplies the site's public URL to the live build, so the
+   sitemap, canonical tags, article schema and RSS feed are generated
+   using the real address, not a made-up domain.
+5. Open https://app.pagescms.org/ and sign in with GitHub. Install the
+   Pages CMS GitHub app for only the new behavioral-lens repository if
+   GitHub asks. Choose your repository. Pages CMS will read .pages.yml
+   and show Essays & articles, Blog settings/About/branding, and media.
+   Check that an existing article opens correctly. No secrets or
+   passwords need to be added to the website itself.
+6. Bookmark Pages CMS, or use /editor/ on your live site to reach it.
+   The editor requires GitHub permissions; readers cannot change posts.
+
+EVERYDAY PUBLISHING
+-------------------
+In Pages CMS:
+- Open Essays & articles and choose New entry.
+- Enter title, subtitle, author, date, category, summary, artwork, alt
+  text, and article body. Use its formatted writing editor, and add
+  sources and links at the end.
+- Keep Draft enabled while writing; drafts are omitted from the public
+  generated site. Turn Draft off and save when ready to publish.
+- Edit an existing article by opening it and saving your changes.
+- Use Blog settings to edit the homepage headline/description,
+  About page, featured essay, social links and hex brand colors.
+- The featured_slug setting matches the article's filename without
+  .json (e.g. the-bureaucracy-of-suffering).
+- Keep existing article filenames unchanged after publishing so URLs
+  remain stable. Renaming or deleting an article may break old links.
+- Saving creates a Git commit; Netlify automatically rebuilds and
+  publishes when connected. Check the deploy status if a change has
+  not appeared yet. CMS access and Git/Netlify setup require your
+  accounts; it cannot be completed by uploading a ZIP alone.
+
+QUICK PREVIEW OPTION (NOT THE AUTOMATIC EDITING WORKFLOW)
+---------------------------------------------------------
+If you only want to preview the site via Netlify Drop, drag the
+EXTRACTED dist/ folder (not the project root) onto
+https://app.netlify.com/drop while signed in. This is a functional
+prebuilt copy, but automatic CMS publishing and deployment-specific
+canonical URLs/sitemap/RSS require a connected Git build or a new build
+with content/settings/site.json site_url set to your real public URL.
+If you use Drop first, connect the project to GitHub later.
+
+LOCAL DEVELOPMENT (OPTIONAL)
+----------------------------
+From a terminal in the project folder, run:
+  python3 build.py
+  python3 -m http.server 8000 --directory dist
+Open http://localhost:8000. No package install is required.
+Set site_url in content/settings/site.json or set the URL environment
+variable to your real site URL before making a production build.
+The build intentionally omits canonical/sitemap/RSS URL metadata rather
+than inventing a domain when the public address is unknown.
+
+GOOGLE SEARCH CONSOLE (AFTER THE SITE IS LIVE)
+----------------------------------------------
+1. Open https://search.google.com/search-console/
+2. Add a URL-prefix property of the actual Netlify URL.
+3. Google may offer HTML verification. Download Google's specific
+   verification file; add that exact file, unchanged, directly into
+   public/ in the GitHub repository, then commit. Netlify will copy
+   public/ files into the root of the deployed site.
+4. Confirm the file opens at the Google-provided path on the live site.
+   Click Verify. Keep the file there.
+5. In Sitemaps, submit sitemap.xml; under URL Inspection, request
+   indexing for the homepage and your key essay URLs. Google controls
+   inclusion timing and rank.
+
+MIGRATION NOTES
+---------------
+- Source: the saved 20-page Canva website, read during migration.
+- The 8 essays have been combined into complete, individually
+  addressable article pages, ending in their source lists.
+- Artwork is sourced from the original published Canva pages; the
+  downloadable site uses those local assets, not Canva's remote
+  rendering system. Layout is adapted to responsive HTML; it is not a
+  pixel-for-pixel export.
+- The Medicaid charts and Internal Family Systems model were converted
+  into accessible editable tables, callouts and text to preserve
+  the actual data and qualifications without a flattened screenshot.
+- The original academic PDF from your existing GitHub repository is
+  linked from Marriage Without Freedom and preserved at its old URL.
+- When Survival Becomes Pathology uses December 18, 2026 (essay
+  header) rather than December 16 (old library card).
+- Existing articles and references are migrated as written, not
+  independently fact-checked.
+- The repository has not yet been deployed, and the private Pages CMS
+  connection needs the one-time account steps above.
+- Before replacing your Canva publication, review the new Netlify
+  site on phone and desktop, especially the source links and figures.
+  Leave Canva published until you are satisfied. You can add the
+  new address to your portfolio/social profiles afterward.
